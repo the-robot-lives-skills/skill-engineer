@@ -337,7 +337,7 @@ skill-name/
 │   ├── quality-checklist.md            # How to verify output quality
 │   ├── scaffold-specification.md       # Formal specification for outputs
 │   ├── skill-design-principles.md      # Design philosophy
-│   ├── npl-integration-guide.md        # Integration with agent infrastructure
+│   ├── integration-guide.md        # Integration with agent infrastructure
 │   ├── mcp-catalog/                    # Catalog of related tools/integrations
 │   │   └── *.md
 │   └── patterns/                       # Pattern library
@@ -371,7 +371,7 @@ skill-engineer/
 ├── references/
 │   ├── discovery-workflow.md
 │   ├── ecosystem-conventions.md
-│   ├── npl-integration-guide.md
+│   ├── integration-guide.md
 │   ├── quality-checklist.md
 │   ├── scaffold-specification.md
 │   ├── skill-design-principles.md

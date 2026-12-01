@@ -197,7 +197,7 @@ Portability rules:
 - SKILL.md contains enough to be useful on its own; references provide depth, not essentials
 - Nothing load-bearing in frontmatter beyond `name` + `description` (only fields all routers read)
 - Adopt Grok's name rule universally — it's the tightest, so a Grok-valid name works everywhere
-- Harness-specific features (Claude Code tools, NPL, MCP wiring) live in `references/`, never in SKILL.md
+- Harness-specific features (Claude Code tools, MCP wiring) live in `references/`, never in SKILL.md
 - SKILL.md never breaks or errors if references are unavailable
 
 > For full per-harness deltas, `agents/openai.yaml`, and the portable authoring checklist, see

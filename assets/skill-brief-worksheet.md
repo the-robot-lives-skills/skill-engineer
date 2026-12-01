@@ -57,15 +57,6 @@ Things this skill explicitly will NOT do (to prevent false-positive triggers):
 | ___ | ___ | ___ | Yes / Optional |
 | ___ | ___ | ___ | Yes / Optional |
 
-### NPL Relevance
-
-Would NPL conventions improve this skill? (Check the decision table in `references/npl-integration-guide.md`)
-
-- [ ] Complex conditional logic in prompts
-- [ ] Multi-agent coordination
-- [ ] Structured reasoning output needed
-- [ ] Formal algorithm specification
-- [ ] None of the above — NPL not needed
 
 ## Part 4: Output Expectations
 
@@ -87,7 +78,6 @@ What does "good" look like for this skill's output?
 ## Part 5: Constraints
 
 - [ ] Must work in Claude Teams (SKILL.md standalone)
-- [ ] Must work without NPL
 - [ ] Must work without MCP tools
 - [ ] Portable across harnesses (Claude Code, Claude Teams, Codex, Grok)
 - [ ] Platform-specific requirements: ___

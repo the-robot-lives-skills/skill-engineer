@@ -3,7 +3,7 @@ name: skill-engineer
 description: >
   Design, scaffold, wire, and audit AI-agent skills, playbooks,
   MCP/CLI tools, prompt variants, and overlays. Use for Claude skill engineering,
-  trigger design, DYNAMIC_SKILLSET_TAILOR, or NPL_MCP_ENABLED_SKILLS; evaluate
+  trigger design; evaluate
   finished skills separately.
 extended_description: >
   Design, build, and audit AI agent skills from requirements through
@@ -12,14 +12,14 @@ extended_description: >
   set up prompt-variant tailoring or use-case overlays for a skill, or
   quality-check a skill's structure and trigger language — even if the user
   doesn't say "skill engineering." Also trigger on building Claude skills, agent
-  instruction design, skill scaffolding, MCP tool selection,
-  DYNAMIC_SKILLSET_TAILOR, or NPL_MCP_ENABLED_SKILLS. For testing or
+  instruction design, skill scaffolding, or MCP tool selection.
+  For testing or
   scoring a finished skill across scenarios, hand off to skill-evaluator;
   for generating/scoring the prompt variants themselves, prompt-engineer.
 ch-description: >
   設計、建構、整合並稽核 AI 代理技能、操作手冊、MCP/CLI 工具、提示詞變體與覆寫層。
-  適用於 Claude 技能工程、觸發語設計、DYNAMIC_SKILLSET_TAILOR 或
-  NPL_MCP_ENABLED_SKILLS；成品評測另行處理。
+  適用於 Claude 技能工程、觸發語設計；
+  成品評測另行處理。
 ---
 
 # Skill Engineer
@@ -35,8 +35,6 @@ This skill transforms domain knowledge into structured, executable AI agent skil
 - **MCP & tool catalog** — Curated directory of 100+ MCP services and CLI tools organized by functional category
 - **Quality validation** — Scoring rubrics, checklists, and self-bootstrap testing
 - **Pattern library** — Five skill archetypes with structural templates and trigger language engineering
-- **NPL awareness** — Optional integration with Noizu Prompt Lingua for advanced prompt patterns
-- **Prompt tailoring modes** — Opt-in variant-group scaffolds, checked-in use-case overlays, and npl-mcp fetch stubs for per-usage-profile skill tuning
 
 ## Core Philosophy
 
@@ -55,9 +53,7 @@ This skill transforms domain knowledge into structured, executable AI agent skil
 - **Finding MCP tools for a skill** — Browse the curated catalog or use the discovery guide to find new ones
 - **Improving trigger language** — Analyze and refine a skill's frontmatter description for better precision/recall
 - **Understanding skill architecture** — Learn the canonical format, layer system, and cross-reference patterns
-- **Integrating NPL into a skill** — Determine if NPL adds value and how to reference it
 - **Scaffolding quickly** — Provide a detailed brief and skip straight to generation
-- **Tailoring a skill to a use case** — Build variant-group layouts, `.USE-CASE/` overlays, or npl-mcp fetch stubs (flag-gated; see Prompt Tailoring Modes)
 
 > For generating and eval-scoring the prompt variants a tailored skill consumes, see **prompt-engineer** (`references/optimize/file-mode-convention.md`).
 > For niche validation before building a skill-based product, see **market-intelligence** (`references/niche-discovery.md`).
@@ -235,52 +231,6 @@ During discovery, evaluate whether the skill under construction would benefit fr
 > For the full catalog with deployment notes and security assessments, see [references/mcp-catalog/index.md](references/mcp-catalog/index.md).
 > For how to find and evaluate tools not in the catalog, see [references/mcp-catalog/discovery-guide.md](references/mcp-catalog/discovery-guide.md).
 
-## NPL Integration
-
-Noizu Prompt Lingua (NPL) provides advanced prompt engineering patterns that can enhance skill quality. NPL is **never required** but can be **suggested** when it would significantly improve a skill.
-
-### When NPL Adds Value
-
-| Scenario | NPL Feature | Benefit |
-|----------|-------------|---------|
-| Complex conditional logic in prompts | Formal syntax (placeholders, conditionals) | Precision over natural language |
-| Multi-agent coordination | Agent declaration system | Versioned, extensible agent definitions |
-| Structured reasoning requirements | Intuition pumps (chain-of-thought, reflection) | Drop-in reasoning patterns |
-| Formal algorithm specification | `alg-pseudo` fences | Unambiguous procedure definitions |
-| Quality self-assessment | Reflection + critique pumps | Built-in quality control |
-
-### When NPL Is Overkill
-
-- Simple reference/catalog skills
-- Skills with straightforward linear workflows
-- Skills targeting users unfamiliar with prompt engineering
-
-### Detection
-
-Check if NPL is available before suggesting it:
-1. Check for `NPLLoad` or `NPLSpec` in available MCP tools (primary — this is the real signal)
-2. Check whether the NPL source is present at `projects/NoizuPromptLingo/` (secondary)
-3. If neither: NPL is not installed — offer to explain benefits only if the skill design would significantly benefit
-
-**Do not use `$NPL_PROJECT` / `$NPL_ORG` as detection signals** — those name the current
-project/organization for the npl MCP session services (tobor), and are set in repos that
-have no NPL prompt-lingua tooling at all.
-
-> For the full NPL integration guide, see [references/npl-integration-guide.md](references/npl-integration-guide.md).
-
-## Prompt Tailoring Modes
-
-Two **opt-in, flag-gated** scaffold modes let a skill's instructional files be tuned per usage profile. Both are off by default and require an explicit user signal (env var or in-conversation statement) — never infer them from repo state.
-
-| Mode | Flag | What it produces |
-|------|------|------------------|
-| **Dynamic tailoring** | `DYNAMIC_SKILLSET_TAILOR=enabled` | Each instructional/KB `{FILE}.md` becomes a variant group — `{FILE}.md.prompt` spec (eval rules + dataset), `.{FILE}.md/` variants dir seeded with `baseline`, live file as a selection symlink — plus checked-in `.USE-CASE/{slug}` overlays: sparse override declarations, a mirrored symlink tree mountable as the skill root, and a `meta.lock` drift ledger with a mirror → drift-check → re-evaluate → override → lock refresh cycle |
-| **MCP fetch stubs** | `NPL_MCP_ENABLED_SKILLS=true` | Instructional files emitted as npl-mcp `Prompt.Get` stubs (`name@variant@version` addressing, mandatory local fallback) instead of full bodies; composable with dynamic tailoring as an `mcp-stub` variant |
-
-The per-file convention (spec format, variants, symlink/pin selection) is owned by **prompt-engineer**; this skill applies it skill-wide and adds the overlay + enable/disable layer. A use-case-aware `llm-toolkit skill enable --use-case/--intent [--optimize]` flow is specced (not yet implemented) that matches existing variants against the stated usage and hands off to prompt-engineer only when nothing satisfies.
-
-> For the full mechanics, see [references/dynamic-prompt-tailoring.md](references/dynamic-prompt-tailoring.md) and [references/npl-mcp-prompt-stubs.md](references/npl-mcp-prompt-stubs.md).
-
 ## Quality Baselines
 
 Minimum standards for any skill to ship:
@@ -349,9 +299,6 @@ Minimum standards for any skill to ship:
 | **Writing the agent playbook** | `agent-playbook.claude-code.md` (as format reference) |
 | **Finding MCP tools** | `mcp-catalog/index.md`, then specific category files |
 | **Evaluating new tools** | `mcp-catalog/discovery-guide.md` |
-| **Adding NPL to a skill** | `npl-integration-guide.md` |
-| **Tailored scaffolds / use-case overlays** | `dynamic-prompt-tailoring.md` |
-| **MCP-served prompt stubs** | `npl-mcp-prompt-stubs.md` |
 | **Targeting Codex or Grok** | `harness-compatibility.md` |
 | **Quality evaluation** | `quality-checklist.md` + `assets/skill-scoring-rubric.md` |
 | **Full build walkthrough** | `worked-example-api-debugger.md` |
@@ -368,7 +315,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - **mcp-engineer** — Specify and build *MCP servers*. skill-engineer only *selects and wires existing* MCP tools into a skill (see the MCP catalog); it does not author servers.
 - **plugin-architect** — Designs generic extensible plugin systems (extension points, registries, lifecycle) — not Claude Code plugin packaging.
 - **claude-plugin-engineer** — Builds Claude Code plugins and plugin collections: bundling skills, commands, agents, local MCP servers, and hooks, incl. the all-hooks dispatcher scaffold — hand off here when the deliverable is a plugin rather than a single skill.
-- **prompt-engineer** — Full-lifecycle prompt engineering: authors NPL-syntax and plain prompts, compresses/restyles individual prompts, and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* (tailored scaffolds, use-case overlays) and hands off variant generation/scoring to it.
+- **prompt-engineer** — Full-lifecycle prompt engineering: authors plain prompts, compresses/restyles individual prompts, and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* and hands off variant generation/scoring to it.
 
 **Portfolio / downstream skills:**
 - **user-experience-engineer** — Design landing pages, product pages, and brand identity for published skills
@@ -399,11 +346,7 @@ The skill root holds only `SKILL.md` (plus README/LICENSE if present); everythin
 
 **Quality** (read before shipping):
 - [quality-checklist.md](references/quality-checklist.md) — Pre-ship quality gate: structural, trigger, content, and integration checks
-- [npl-integration-guide.md](references/npl-integration-guide.md) — NPL detection, capability overview, when to suggest, integration patterns
 
-**Tailoring Modes** (flag-gated):
-- [dynamic-prompt-tailoring.md](references/dynamic-prompt-tailoring.md) — `DYNAMIC_SKILLSET_TAILOR`: variant-group scaffolds, `.USE-CASE/` overlays, `meta.lock` drift ledger, refresh algorithm, use-case-aware enable/disable (SPEC)
-- [npl-mcp-prompt-stubs.md](references/npl-mcp-prompt-stubs.md) — `NPL_MCP_ENABLED_SKILLS`: fetch-stub format, `name@variant@version` addressing, required npl-mcp/media-tool schema extensions (SPEC-dependent)
 
 **Patterns** (`references/patterns/`):
 - [skill-structure-patterns.md](references/patterns/skill-structure-patterns.md) — Five archetypes: catalog, workflow, service, strategy, meta

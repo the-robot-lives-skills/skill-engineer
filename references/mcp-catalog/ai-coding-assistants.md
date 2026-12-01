@@ -25,7 +25,7 @@ Use tools in this category when a skill needs to orchestrate, delegate, or augme
 ### Claude Code
 - **What it does**: Full agentic CLI that reads, edits, runs commands, and orchestrates subagents inside a terminal session. Native MCP host — any MCP server configured in `.claude/settings.json` is available to all agents.
 - **Deployment**: Local stdio; runs in-terminal, no cloud IDE required
-- **Key features**: 1M token context window; hooks system for pre/post-tool events; subagent spawning (npl-foreman pattern); first-class MCP server management; CLAUDE.md project instructions; slash commands; background agent support
+- **Key features**: 1M token context window; hooks system for pre/post-tool events; subagent spawning (foreman pattern); first-class MCP server management; CLAUDE.md project instructions; slash commands; background agent support
 - **Security considerations**: Runs as the local user — has full filesystem access scoped to working directory by default. Destructive shell commands require explicit approval unless added to allowlist. Prompt injection via malicious file content is a real surface area.
 - **When to use**: Primary orchestrator for skill execution when the end-user is a developer working in terminal. Best choice when skill requires multi-step agentic loops, subagent parallelism, or tight MCP server coordination.
 - **When to avoid**: When the user's workflow is IDE-first and they resist leaving the editor; when skill output needs visual diff review in a GUI.

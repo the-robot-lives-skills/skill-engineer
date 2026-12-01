@@ -24,7 +24,7 @@ Score the brief against the eight discovery dimensions before asking any questio
 | Audience | ✓ Complete | "Developers maintaining open-source projects" |
 | Use Cases | ✓ Implied | Generate changelog, format output, integrate with GitHub releases |
 | Anti-Scope | ✓ Complete | No version bumping, no tag management — explicitly stated |
-| Constraints | ✗ Partial | No mention of Claude Teams, NPL, or platform dependencies |
+| Constraints | ✗ Partial | No mention of Claude Teams or platform dependencies |
 | Tools | ✗ Partial | Mentions GitHub but not specific MCP tools or fallback behavior |
 | Cross-References | ✓ Complete | "git-and-github tools in the MCP catalog" |
 | Quality Criteria | ✗ Missing | No definition of what a "good" changelog looks like |

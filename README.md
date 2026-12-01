@@ -1,6 +1,6 @@
 # skill-engineer
 
- Design, scaffold, wire, and audit AI-agent skills, playbooks, MCP/CLI tools, prompt variants, and overlays. Use for Claude skill engineering, trigger design, DYNAMIC_SKILLSET_TAILOR, or NPL_MCP_ENABLED_SKILLS; evaluate finished skills separately.
+ Design, scaffold, wire, and audit AI-agent skills, playbooks, MCP/CLI tools, prompt variants, and overlays. Use for Claude skill engineering and trigger design; evaluate finished skills separately.
 
 ## Install
 
